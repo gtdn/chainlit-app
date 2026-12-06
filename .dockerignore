@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.git/
+.gitignore
+data/chroma_db/
+data/documents/
+chroma-data/
+.files/
+docker-compose*.yml

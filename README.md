@@ -1,6 +1,6 @@
 # Application pour déployer un RAG avec une interface graphique Chainlit
 
-### Installation 
+### Installation sans Docker
 
 Installer les paquets Python
 ```bash
@@ -22,4 +22,15 @@ Executer
 chainlit run app.py -w --port 32321
 ```
 
+### Installation avec Docker 
+Mettez vos documents dans `data/documents`
 
+Lancer Docker 
+```bash
+docker compose up -d --build
+```
+
+Ingestion des doucuments 
+```bash
+docker compose run --rm app python -m rag.ingest data/documents
+```

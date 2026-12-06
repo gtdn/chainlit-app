@@ -16,6 +16,7 @@ class OpenAIClient:
         )
         self.prompt_system = SYSTEM_PROMPT
         self.default_model = settings.default_model
+        self.routing_model = settings.routing_model
         self.tools = tools
 
     def completion(
@@ -55,7 +56,7 @@ class OpenAIClient:
 
     def completion_tools(self, messages, model):
         if not model:
-            model = self.default_model
+            model = self.routing_model
 
         response = self.client.chat.completions.create(
             model=model,

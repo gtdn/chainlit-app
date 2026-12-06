@@ -1,6 +1,10 @@
 paddlepaddle==2.6.2
 paddleocr==2.10.0
 openai
+chromadb-client
 chainlit
 pymupdf
-chromadb
+# opentelemetry-exporter-otlp-proto-grpc==1.38.0           
+# opentelemetry-exporter-otlp-proto-http==1.38.0           
+# opentelemetry-exporter-otlp-proto-common==1.38.0
+

@@ -11,20 +11,25 @@ class Settings(BaseSettings):
         populate_by_name=True,
     )
 
-    llm_base_url: str = Field(..., alias="LITE_LLM_BASE")
-    llm_api_key: str = Field(..., alias="LITE_LLM_KEY")
+    llm_base_url: str = Field(..., alias="LITELLM_BASE_URL")
+    llm_api_key: str = Field(..., alias="LITELLM_API_KEY")
 
     # --- Modèles ------------------------------------------------------------
     default_model: str = "groq/qwen/qwen3.8-27b"
-    medium_model: str = "groq/openai/gpt-oss-20b"
-    small_model: str = "llama3.2:latest"
+    medium_model: str = "groq/qwen/qwen3.8-27b"
+    # small_model: str = "llama3.2:latest"
+    small_model: str = "groq/openai/gpt-oss-20b"
     routing_model: str = "groq/openai/gpt-oss-20b"
 
     # --- Embeddings ---------------------------------------------------------
     embedding_model: str = "nomic-embed-text:137m-v1.5-fp16"
 
     # --- ChromaDB -----------------------------------------------------------
-    chroma_host: str = "localhost"
+    # Non docker
+    # chroma_host: str = "localhost"
+    # chroma_port: int = 8001
+    # Docker
+    chroma_host: str = "chroma"
     chroma_port: int = 8000
     chroma_collection: str = "rag_collection"
 
